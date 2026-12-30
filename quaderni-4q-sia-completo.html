@@ -1,0 +1,1982 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quaderni &amp; Dispense — 4Q SIA</title>
+  <meta name="description" content="Portale educativo digitale con le dispense e i quaderni del trimestre per la classe 4Q SIA." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  /* Sfondo & Superfici (Light Mode pulita) */
+  --bg-page: #FFFFFF;
+  --bg-reading: #FAFAFA;
+  --bg-subtle: #F3F4F6;
+  --bg-hover: #ECEEF2;
+
+  /* Testo */
+  --text-main: #1F2937;
+  --text-muted: #6B7280;
+  --text-subtle: #9CA3AF;
+
+  /* Bordi */
+  --border: #E5E7EB;
+  --border-soft: #EEF0F4;
+
+  /* Identità principale (Blu istituzionale / ardesia) */
+  --primary: #334E68;
+  --primary-hover: #243B53;
+  --primary-tint: #EFF3F7;
+
+  /* Accenti pastello soft e desaturati */
+  --pastel-blue: #DCEAF7;
+  --pastel-blue-ink: #2C5282;
+  --pastel-sage: #DCEBE4;
+  --pastel-sage-ink: #2F5D4B;
+  --pastel-sand: #F4EBD9;
+  --pastel-sand-ink: #7A5C2E;
+  --pastel-lilac: #EAE3F4;
+  --pastel-lilac-ink: #523F73;
+  --pastel-coral: #F6E2DF;
+  --pastel-coral-ink: #82403A;
+
+  /* Tipografia & Dimensioni */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "DM Sans", "Inter", sans-serif;
+  --sidebar-w: 292px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--bg-page);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Shell */
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar ad albero */
+.sidebar {
+  width: var(--sidebar-w);
+  flex-shrink: 0;
+  background: var(--bg-subtle);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  transition: margin-left 0.22s ease, transform 0.22s ease;
+  z-index: 40;
+}
+
+.app-shell.sidebar-collapsed .sidebar {
+  margin-left: calc(var(--sidebar-w) * -1);
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 14px 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--text-main);
+}
+
+.brand-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--primary);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.88rem;
+  letter-spacing: 0.02em;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.brand-text strong {
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.brand-text span {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.icon-btn {
+  width: 32px;
+  height: 32px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.icon-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text-main);
+}
+
+.icon-btn svg {
+  width: 17px;
+  height: 17px;
+}
+
+.sidebar-search {
+  position: relative;
+  margin: 4px 14px 14px;
+}
+
+.sidebar-search svg {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 14px;
+  height: 14px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.sidebar-search input {
+  width: 100%;
+  padding: 8px 10px 8px 31px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-page);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.84rem;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.sidebar-search input:focus {
+  border-color: var(--primary);
+}
+
+.tree-nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 10px 18px;
+}
+
+.tree-overview-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  margin-bottom: 10px;
+  border: none;
+  background: transparent;
+  border-radius: var(--radius-sm);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.15s ease;
+}
+
+.tree-overview-btn:hover {
+  background: var(--bg-hover);
+}
+
+.tree-overview-btn.active {
+  background: var(--primary-tint);
+  color: var(--primary);
+}
+
+.tree-group {
+  margin-bottom: 14px;
+}
+
+.tree-group-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 10px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.tree-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 10px;
+  margin: 1px 0;
+  border: none;
+  background: transparent;
+  border-radius: var(--radius-sm);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.tree-item:hover {
+  background: var(--bg-hover);
+}
+
+.tree-item.active {
+  background: var(--bg-page);
+  color: var(--primary);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+
+.tree-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.tree-item-title {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sidebar-footer {
+  padding: 12px 16px;
+  border-top: 1px solid var(--border);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.sidebar-footer p {
+  margin: 0;
+}
+
+/* Workspace */
+.workspace {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-page);
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  height: 56px;
+  padding: 0 28px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border-soft);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.breadcrumb strong {
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+.pill-meta {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--primary);
+  background: var(--primary-tint);
+  padding: 4px 10px;
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+}
+
+/* Reading Area */
+.content-area {
+  flex: 1;
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 44px 32px 72px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+
+.page-title {
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 3.2vw, 2.45rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  color: var(--primary);
+}
+
+.lead {
+  margin: 0 0 32px;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+  max-width: 720px;
+}
+
+.section-heading {
+  margin: 38px 0 14px;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--primary);
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.prose p {
+  margin: 0 0 16px;
+  font-size: 1.02rem;
+  line-height: 1.7;
+  color: var(--text-main);
+}
+
+/* Callout Cards */
+.callout {
+  margin: 22px 0;
+  padding: 16px 20px;
+  background: var(--bg-reading);
+  border: 1px solid var(--border-soft);
+  border-left: 4px solid var(--primary);
+  border-radius: var(--radius-md);
+}
+
+.callout-label {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  margin-bottom: 6px;
+  color: var(--primary);
+}
+
+.callout p {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: var(--text-main);
+}
+
+.callout.sage { border-left-color: #5A8F77; background: #F5FAF7; }
+.callout.sage .callout-label { color: var(--pastel-sage-ink); }
+.callout.sand { border-left-color: #C49A5C; background: #FCF9F2; }
+.callout.sand .callout-label { color: var(--pastel-sand-ink); }
+.callout.coral { border-left-color: #C2746D; background: #FCF6F5; }
+.callout.coral .callout-label { color: var(--pastel-coral-ink); }
+
+/* Hero Map Preview / Visual Banner */
+.map-preview {
+  margin: 26px 0 32px;
+  padding: 24px;
+  background: var(--bg-reading);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.map-preview-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.map-preview-head h3 {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.map-preview-head span {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.node-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 12px;
+}
+
+.node-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  background: var(--bg-page);
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.node-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary);
+  box-shadow: 0 6px 18px rgba(51, 78, 104, 0.08);
+}
+
+.node-tag {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.node-title {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 3px;
+}
+
+.node-sub {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* Tabella comparativa minimalista */
+.editorial-table-wrap {
+  margin: 22px 0 32px;
+  overflow-x: auto;
+}
+
+.editorial-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.94rem;
+}
+
+.editorial-table thead th {
+  text-align: left;
+  padding: 12px 14px;
+  background: var(--primary-tint);
+  color: var(--primary);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-bottom: 1px solid var(--border);
+}
+
+.editorial-table tbody td {
+  padding: 16px 14px;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: middle;
+}
+
+.editorial-table tbody tr:hover {
+  background: var(--bg-reading);
+}
+
+.table-title-btn {
+  border: none;
+  background: none;
+  padding: 0;
+  font: inherit;
+  font-weight: 600;
+  color: var(--text-main);
+  text-align: left;
+  cursor: pointer;
+}
+
+.table-title-btn:hover {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+.badge-pastel {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border-radius: var(--radius-sm);
+  background: var(--primary);
+  color: #FFFFFF;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: background-color 0.15s ease;
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+}
+
+.btn-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--primary);
+  text-decoration: none;
+  font-size: 0.86rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.btn-link:hover {
+  text-decoration: underline;
+}
+
+/* Vista Scheda Dispensa */
+.doc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 22px 0 32px;
+}
+
+.meta-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 14px;
+  margin: 24px 0 32px;
+  padding: 18px 20px;
+  background: var(--bg-reading);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+}
+
+.meta-item span {
+  display: block;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+
+.meta-item strong {
+  font-size: 0.94rem;
+  color: var(--text-main);
+}
+
+.doc-pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 44px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
+}
+
+.pager-btn {
+  border: 1px solid var(--border);
+  background: var(--bg-page);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  font-family: inherit;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.pager-btn:hover {
+  border-color: var(--primary);
+  background: var(--bg-reading);
+}
+
+.pager-btn.next {
+  text-align: right;
+  margin-left: auto;
+}
+
+.pager-btn span {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.pager-btn strong {
+  font-size: 0.9rem;
+  color: var(--primary);
+}
+
+/* Footer */
+.doc-footer {
+  border-top: 1px solid var(--border-soft);
+  padding: 20px 32px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.doc-footer-inner {
+  max-width: 860px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Utilities */
+.hidden { display: none !important; }
+.mobile-only { display: none; }
+.app-shell.sidebar-collapsed .expand-only { display: inline-flex !important; }
+
+.sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.28);
+  z-index: 35;
+}
+
+@media (max-width: 860px) {
+  .mobile-only { display: inline-flex; }
+  .pill-meta { display: none; }
+  .topbar { padding: 0 16px; }
+  .content-area { padding: 28px 20px 56px; }
+  .doc-footer { padding: 18px 20px; }
+
+  .sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    transform: translateX(-100%);
+    margin-left: 0 !important;
+  }
+
+  .app-shell.mobile-open .sidebar {
+    transform: translateX(0);
+  }
+}
+
+/* Legenda colori bollini */
+.dot-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 20px;
+  margin: 0 0 28px;
+  padding: 12px 16px;
+  background: var(--bg-reading);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+/* Gerarchia del documento */
+.hierarchy-box {
+  margin: 18px 0 28px;
+  padding: 18px 22px;
+  background: var(--bg-reading);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.hierarchy-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.hierarchy-item {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 7px 0;
+  border-bottom: 1px dashed var(--border);
+  font-size: 0.94rem;
+  color: var(--text-main);
+}
+
+.hierarchy-item:last-child {
+  border-bottom: none;
+}
+
+.hierarchy-item.level-2 {
+  padding-left: 24px;
+  font-size: 0.89rem;
+  color: var(--text-muted);
+}
+
+.hierarchy-code {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--primary);
+  background: var(--primary-tint);
+  padding: 2px 7px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+/* Gerarchia a Moduli e Capitoli (v7) */
+.module-block {
+  margin-bottom: 24px;
+}
+
+.module-block:last-child {
+  margin-bottom: 0;
+}
+
+.module-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--primary);
+  margin: 0 0 12px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--primary-tint);
+}
+
+.chapter-group {
+  margin-bottom: 14px;
+}
+
+.chapter-group:last-child {
+  margin-bottom: 0;
+}
+
+.chapter-title {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin: 0 0 6px;
+}
+
+.hierarchy-item.level-3 {
+  padding-left: 44px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+</style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Backdrop mobile -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop hidden" aria-hidden="true"></div>
+
+    <!-- Navigazione laterale ad albero (stile Notion / Google Docs Tabs) -->
+    <aside id="sidebar" class="sidebar" aria-label="Navigazione delle materie e dispense">
+      <div class="sidebar-header">
+        <a href="#panoramica" class="brand" id="brandHome">
+          <span class="brand-badge">4Q</span>
+          <div class="brand-text">
+            <strong>Quaderni 4Q SIA</strong>
+            <span>Trimestre · Archivio</span>
+          </div>
+        </a>
+        <button id="collapseBtn" class="icon-btn" type="button" title="Comprimi barra laterale" aria-label="Comprimi barra laterale">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+            <line x1="9" y1="3" x2="9" y2="21"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="sidebar-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input id="sidebarSearch" type="search" placeholder="Cerca materia o dispensa…" autocomplete="off" />
+      </div>
+
+      <nav class="tree-nav" id="treeNav" aria-label="Indice delle materie"></nav>
+
+      <div class="sidebar-footer">
+        <p>8 dispense collegate a Google Docs</p>
+      </div>
+    </aside>
+
+    <!-- Area di lettura principale -->
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobileMenuBtn" class="icon-btn mobile-only" type="button" aria-label="Apri menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <button id="expandBtn" class="icon-btn expand-only hidden" type="button" title="Mostra barra laterale" aria-label="Mostra barra laterale">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+              <line x1="9" y1="3" x2="9" y2="21"></line>
+            </svg>
+          </button>
+          <nav id="breadcrumb" class="breadcrumb" aria-label="Percorso"></nav>
+        </div>
+        <div class="topbar-right">
+          <span class="pill-meta">Vasco Manservigi</span>
+        </div>
+      </header>
+
+      <main id="contentArea" class="content-area"></main>
+
+      <footer class="doc-footer">
+        <div class="doc-footer-inner">
+          <span>Archivio Dispense 4Q SIA · Trimestre</span>
+          <span>Ospitato su GitHub Pages · Documenti su Google Docs</span>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+// MODIFICA SOLO QUESTO FILE per inserire i tuoi veri link di Google Docs
+// e aggiornare i Moduli / Capitoli / Paragrafi di ciascuna dispensa.
+//
+// SIGNIFICATO DEI BOLLINI (codifica per macro-area):
+//   Blu ardesia (#3B6E9C) -> Materie d'indirizzo (Diritto, Economia Aziendale, Economia Politica)
+//   Sabbia / Ocra (#B88B4A) -> Area umanistica (Italiano, Storia)
+//   Verde salvia (#4D8B6F) -> Area scientifica (Matematica)
+//   Corallo spento (#B86B65) -> Lingua straniera (Inglese)
+//   Lilla polvere (#7E6CA3) -> Scienze motorie
+
+const LEGENDA_COLORI = [
+  { colore: "#3B6E9C", etichetta: "Materie d'indirizzo" },
+  { colore: "#B88B4A", etichetta: "Area umanistica" },
+  { colore: "#4D8B6F", etichetta: "Area scientifica" },
+  { colore: "#B86B65", etichetta: "Lingua straniera" },
+  { colore: "#7E6CA3", etichetta: "Altre materie" }
+];
+
+const QUADERNI = [
+  {
+    id: "diritto",
+    codice: "1.1",
+    materia: "Diritto",
+    titolo: "§ Dispensa Parziale Trimestre Diritto",
+    area: "Materie d'indirizzo",
+    accentBg: "#DCEAF7",
+    accentInk: "#2C5282",
+    dot: "#3B6E9C",
+    condiviso: true,
+    sintesi: "In questa dispensa del trimestre (ITE G. Salvemini) vengono affrontati i seguenti argomenti: la definizione giuridica di imprenditore e i quattro requisiti fondamentali, la spendita del nome e l'imprenditore occulto, la pubblicità legale, il piccolo imprenditore (artigiani, coltivatori diretti, piccoli commercianti) e l'imprenditore agricolo; le classificazioni dell'impresa e l'impresa familiare; lo statuto dell'imprenditore commerciale (Registro delle Imprese, scritture contabili e collaboratori); l'azienda, l'avviamento, il trasferimento d'azienda e i segni distintivi (ditta, insegna, marchio).",
+    moduli: [
+      {
+        titolo: "Modulo 1 · Imprenditore",
+        capitoli: [
+          {
+            titolo: "Capitolo 1: IMPRENDITORE",
+            paragrafi: [
+              { livello: 2, codice: "1.1", voce: "La definizione giuridica e i quattro requisiti fondamentali" },
+              { livello: 2, codice: "1.2", voce: "Il principio della spendita del nome e l'imprenditore occulto" },
+              { livello: 2, codice: "1.3", voce: "La pubblicità legale: efficacia costitutiva e dichiarativa" },
+              { livello: 2, codice: "1.4", voce: "Il piccolo imprenditore (art. 2083 c.c.)" },
+              { livello: 3, codice: "1.4.1", voce: "Gli artigiani" },
+              { livello: 3, codice: "1.4.2", voce: "I coltivatori diretti del fondo e i piccoli commercianti" },
+              { livello: 2, codice: "1.5", voce: "L'imprenditore agricolo (art. 2135 c.c.)" }
+            ]
+          },
+          {
+            titolo: "Capitolo 2: IMPRESA",
+            paragrafi: [
+              { livello: 2, codice: "2.2", voce: "Le classificazioni dell'impresa" },
+              { livello: 3, codice: "2.2.1", voce: "In base all'attività svolta" },
+              { livello: 3, codice: "2.2.2", voce: "In base alla dimensione" },
+              { livello: 3, codice: "2.2.3", voce: "In base alla natura giuridica" },
+              { livello: 2, codice: "2.3", voce: "Approfondimento: l'impresa familiare" },
+              { livello: 3, codice: "2.3.1", voce: "I soggetti tutelati" },
+              { livello: 3, codice: "2.3.2", voce: "I diritti dei familiari lavoratori" }
+            ]
+          }
+        ]
+      },
+      {
+        titolo: "Modulo 2 · Imprenditore Commerciale",
+        capitoli: [
+          {
+            titolo: "Capitolo 3: IMPRENDITORE COMMERCIALE",
+            paragrafi: [
+              { livello: 2, codice: "3.1", voce: "Chi è l'imprenditore commerciale (art. 2195 c.c.)" },
+              { livello: 2, codice: "3.2", voce: "Gli obblighi dello Statuto dell'imprenditore commerciale" },
+              { livello: 3, codice: "3.2.1", voce: "L'iscrizione nel Registro delle Imprese" },
+              { livello: 3, codice: "3.2.2", voce: "La tenuta delle scritture contabili" },
+              { livello: 3, codice: "3.2.3", voce: "Efficacia probatoria delle scritture contabili" },
+              { livello: 3, codice: "3.2.4", voce: "I collaboratori dell'imprenditore commerciale" }
+            ]
+          },
+          {
+            titolo: "Capitolo 4: L'AZIENDA E IL SUO TRASFERIMENTO",
+            paragrafi: [
+              { livello: 2, codice: "4.2", voce: "L'avviamento" },
+              { livello: 2, codice: "4.3", voce: "Il trasferimento dell'azienda" },
+              { livello: 2, codice: "4.4", voce: "I segni distintivi dell'azienda" },
+              { livello: 3, codice: "4.4.1", voce: "La ditta" },
+              { livello: 3, codice: "4.4.2", voce: "L'insegna" },
+              { livello: 3, codice: "4.4.3", voce: "Il marchio" }
+            ]
+          }
+        ]
+      }
+    ],
+    url: "https://docs.google.com/document/d/1RlrvYq8vqqWhSt7rKWuOXY-BAnvoIJ7syb0Hx9afTDg/edit?tab=t.zgina9vi4cf0#heading=h.bvev78lgnsfm"
+  },
+  {
+    id: "economia-aziendale",
+    codice: "1.2",
+    materia: "Economia Aziendale",
+    titolo: "§ Dispensa Parziale Trimestre Economia Aziendale",
+    area: "Materie d'indirizzo",
+    accentBg: "#DCEAF7",
+    accentInk: "#2C5282",
+    dot: "#3B6E9C",
+    condiviso: true,
+    sintesi: "In questa dispensa del trimestre (ITE G. Salvemini) vengono affrontati i seguenti argomenti: la chiusura dell'esercizio al 31/12 (inventario e situazione contabile per totali e per saldi); le scritture di completamento (fatture da emettere/ricevere, interessi, premi, TFR), di integrazione (ratei, svalutazione crediti, fondi rischi e oneri), di rettifica (risconti e rimanenze di magazzino) e di ammortamento; la chiusura generale dei conti e la capitalizzazione dell'utile; la costituzione delle società (art. 2247 c.c.), la distinzione tra SRL e SPA, la destinazione dell'utile (riserve e dividendi) e la copertura della perdita d'esercizio.",
+    moduli: [
+      {
+        titolo: "Modulo 1 · Scritture di Assestamento (Chiusura al 31/12)",
+        capitoli: [
+          {
+            titolo: "Capitolo 1: LA CHIUSURA DELL'ESERCIZIO (Art. 2217 C.C.)",
+            paragrafi: [
+              { livello: 2, codice: "1.1", voce: "Definizione e Obiettivi al 31/12" },
+              { livello: 2, codice: "1.2", voce: "Cos'è e come funziona l'inventario?" }
+            ]
+          },
+          {
+            titolo: "Capitolo 2: SITUAZIONE CONTABILE E CONTI DI MASTRO",
+            paragrafi: [
+              { livello: 2, codice: "2.1", voce: "Cos'è la situazione contabile?" },
+              { livello: 2, codice: "2.2", voce: "Le 2 forme della Situazione Contabile" },
+              { livello: 3, codice: "2.2.1", voce: "Per Totali (a sezioni accostate)" },
+              { livello: 3, codice: "2.2.2", voce: "Per Saldi o Eccedenze (a sezioni divise)" }
+            ]
+          },
+          {
+            titolo: "Capitolo 3: SCRITTURE DI COMPLETAMENTO",
+            paragrafi: [
+              { livello: 2, codice: "3.1", voce: "Che cosa sono le Scritture di Completamento?" },
+              { livello: 2, codice: "3.2", voce: "Fatture da Ricevere e Fatture da Emettere" },
+              { livello: 2, codice: "3.3", voce: "Interessi Bancari sul Conto Corrente" },
+              { livello: 2, codice: "3.4", voce: "Premi e Provvigioni di Fine Anno" },
+              { livello: 2, codice: "3.5", voce: "Trattamento di Fine Rapporto (TFR)" }
+            ]
+          },
+          {
+            titolo: "Capitolo 4: LE SCRITTURE DI INTEGRAZIONE",
+            paragrafi: [
+              { livello: 2, codice: "4.1", voce: "Cosa significa Integrare?" },
+              { livello: 2, codice: "4.2", voce: "I Ratei: La misura del tempo" },
+              { livello: 2, codice: "4.3", voce: "Svalutazione Crediti e Stralcio" },
+              { livello: 2, codice: "4.4", voce: "Fondi Rischi e Oneri" }
+            ]
+          },
+          {
+            titolo: "Capitolo 5: LE SCRITTURE DI RETTIFICA",
+            paragrafi: [
+              { livello: 2, codice: "5.1", voce: "Che cos'è la Rettifica?" },
+              { livello: 2, codice: "5.2", voce: "I Risconti: Rinviare i costi e i ricavi anticipati" },
+              { livello: 3, codice: "5.2.1", voce: "Distinzione Fondamentale" },
+              { livello: 2, codice: "5.3", voce: "Le Rimanenze Finali di Magazzino" }
+            ]
+          },
+          {
+            titolo: "Capitolo 6: LE SCRITTURE DI AMMORTAMENTO",
+            paragrafi: [
+              { livello: 2, codice: "6.1", voce: "La Logica dell'Ammortamento" },
+              { livello: 2, codice: "6.2", voce: "Il Calcolo e la Procedura Indiretta" }
+            ]
+          },
+          {
+            titolo: "Capitolo 7: CHIUSURA DEI CONTI",
+            paragrafi: [
+              { livello: 2, codice: "7.1", voce: "L'Epilogo dei Conti Economici al Conto Economico" },
+              { livello: 3, codice: "7.1.1", voce: "Meccanismo contabile in Partita Doppia" },
+              { livello: 2, codice: "7.2", voce: "Rilevazione del Risultato d'Esercizio (Utile o Perdita)" },
+              { livello: 2, codice: "7.3", voce: "Chiusura generale dei Conti Patrimoniali e del PN" },
+              { livello: 3, codice: "7.3.1", voce: "Il meccanismo di chiusura (la regola pratica)" },
+              { livello: 3, codice: "7.3.2", voce: "La gestione dei conti con alternanza di saldo" },
+              { livello: 2, codice: "7.4", voce: "La capitalizzazione dell'Utile" }
+            ]
+          }
+        ]
+      },
+      {
+        titolo: "Modulo 2 · Le Società",
+        capitoli: [
+          {
+            titolo: "Capitolo 1: FASE COSTITUTIVA DELLE SOCIETÀ",
+            paragrafi: [
+              { livello: 2, codice: "1.1", voce: "Che cos'è una società? L'art. 2247 del Codice Civile" },
+              { livello: 2, codice: "1.2", voce: "Le tre grandi famiglie di società" },
+              { livello: 3, codice: "1.2.1", voce: "Personalità giuridica e rischio per i soci" },
+              { livello: 3, codice: "1.2.2", voce: "Scegliere tra SRL e SPA: quote, azioni e dimensioni" }
+            ]
+          },
+          {
+            titolo: "Capitolo 2: SOCIETÀ DI CAPITALI",
+            paragrafi: [
+              { livello: 2, codice: "2.1", voce: "Personalità giuridica e autonomia patrimoniale perfetta" },
+              { livello: 2, codice: "2.2", voce: "Le due forme principali: SRL e SPA" }
+            ]
+          },
+          {
+            titolo: "Capitolo 1 (SPA): FASE DI COSTITUZIONE",
+            paragrafi: [
+              { livello: 2, codice: "1.1", voce: "La sottoscrizione e i conferimenti iniziali" },
+              { livello: 2, codice: "1.2", voce: "Lo svincolo del 25% e il richiamo dei versamenti residui" },
+              { livello: 2, codice: "1.3", voce: "Costi di impianto (parcella del notaio) e imposte di fine anno" }
+            ]
+          },
+          {
+            titolo: "Capitolo 2 (SPA): LA DESTINAZIONE DELL'UTILE",
+            paragrafi: [
+              { livello: 2, codice: "2.1", voce: "La cascata delle riserve e i vincoli di legge" },
+              { livello: 2, codice: "2.2", voce: "Dividendi, arrotondamenti e tassazione (Nettisti vs Lordisti)" }
+            ]
+          },
+          {
+            titolo: "Capitolo 3 (SPA): LA PERDITA D'ESERCIZIO",
+            paragrafi: [
+              { livello: 2, codice: "3.1", voce: "Il rinvio al futuro (Perdita portata a nuovo)" },
+              { livello: 2, codice: "3.2", voce: "La copertura mediante utilizzo delle riserve" },
+              { livello: 2, codice: "3.3", voce: "La riduzione del Capitale Sociale e il reintegro da parte dei soci" }
+            ]
+          }
+        ]
+      }
+    ],
+    url: "https://docs.google.com/document/d/1-A0eGuXJ86jGUlCVl-_Cv82RdDnWiTRVK6iHgh4DAdM/edit?tab=t.ao36h2y8lsi7#heading=h.bvev78lgnsfm"
+  },
+    {
+    id: "economia-politica",
+    codice: "1.3",
+    materia: "Economia Politica",
+    titolo: "§ Dispensa Parziale Trimestre Economia Politica",
+    area: "Materie d'indirizzo",
+    accentBg: "#DCEAF7",
+    accentInk: "#2C5282",
+    dot: "#3B6E9C",
+    condiviso: true,
+    sintesi: "In questa dispensa del trimestre (ITE G. Salvemini) vengono affrontati i seguenti argomenti: il passaggio dalla micro alla macroeconomia e l'evoluzione verso lo Stato misto; i quattro fallimenti del mercato (monopoli, esternalità, beni pubblici puri, asimmetria informativa); gli strumenti della politica economica (fiscale, industriale, monetaria e dei redditi), il Welfare State e i principi costituzionali; la Contabilità Nazionale (ISTAT, SEC 2010), i grandi aggregati (PIL, PNL, RN), il metodo del valore aggiunto, la differenza tra PIL nominale e reale e il modello reddito-spesa di Keynes.",
+    moduli: [
+      {
+        titolo: "Modulo 1 · La Macroeconomia",
+        capitoli: [
+          {
+            titolo: "Capitolo 1: LA MACROECONOMIA E IL RUOLO DELLO STATO",
+            paragrafi: [
+              { livello: 2, codice: "1.1", voce: "Dalla Micro alla Macroeconomia: Le Grandezze Aggregate" },
+              { livello: 2, codice: "1.2", voce: "L'Evoluzione dei Modelli Economici e la Nascita dello Stato Misto" },
+              { livello: 2, codice: "1.3", voce: "Perché lo Stato Interviene nell'Economia?" },
+              { livello: 2, codice: "1.4", voce: "I quattro Fallimenti del Mercato" },
+              { livello: 3, codice: "1.4.1", voce: "Monopoli e Assenza di Concorrenza Perfetta" },
+              { livello: 3, codice: "1.4.2", voce: "Le Esternalità" },
+              { livello: 3, codice: "1.4.3", voce: "Beni Pubblici Puri" },
+              { livello: 3, codice: "1.4.4", voce: "Asimmetria Informativa" },
+              { livello: 2, codice: "1.5", voce: "Sostenere l'Economia: La Politica Economica" },
+              { livello: 2, codice: "1.6", voce: "I quattro Strumenti della Politica Economica" },
+              { livello: 3, codice: "1.6.1", voce: "Politica Fiscale" },
+              { livello: 3, codice: "1.6.2", voce: "Politica Industriale" },
+              { livello: 3, codice: "1.6.3", voce: "Politica Monetaria" },
+              { livello: 3, codice: "1.6.4", voce: "Politica dei Redditi" },
+              { livello: 2, codice: "1.7", voce: "Welfare State e Principi Costituzionali" }
+            ]
+          },
+          {
+            titolo: "Capitolo 2: LA CONTABILITÀ NAZIONALE",
+            paragrafi: [
+              { livello: 2, codice: "2.1", voce: "ISTAT, SEC 2010 e i tre grandi aggregati (PIL, PNL, RN)" },
+              { livello: 2, codice: "2.2", voce: "Il Calcolo degli Aggregati e il Metodo del Valore Aggiunto" },
+              { livello: 2, codice: "2.3", voce: "Il PIL Pro Capite e la Distinzione tra PIL Nominale e PIL Reale" },
+              { livello: 2, codice: "2.4", voce: "Dal Reddito Nazionale Lordo al Reddito Nazionale Disponibile" },
+              { livello: 2, codice: "2.5", voce: "Il Modello Reddito-Spesa di Keynes" }
+            ]
+          }
+        ]
+      }
+    ],
+    url: "https://docs.google.com/document/d/13PdL9KjrDptDHCUkFnxyN6S2LP6dHtZ0ykRqw58p-e8/edit?tab=t.kd8bzgbkyk1o#heading=h.bvev78lgnsfm"
+  },
+    {
+    id: "italiano",
+    codice: "2.1",
+    materia: "Italiano",
+    titolo: "§ Dispensa Parziale Trimestre Italiano",
+    area: "Area umanistica",
+    accentBg: "#F5EBDC",
+    accentInk: "#7A5828",
+    dot: "#B88B4A",
+    condiviso: true,
+    sintesi: "In questa dispensa del trimestre (ITE G. Salvemini) vengono affrontati i seguenti argomenti: Niccolò Machiavelli (vita, politica come scienza autonoma, virtù e fortuna, Lettera a Vettori, Il Principe, confronto con Dante e analisi di Gabriele Pedullà); il Barocco (contesto storico, Controriforma, perdita delle certezze); Galileo Galilei (metodo scientifico, Il Saggiatore e Vita di Galileo di Brecht); Giovan Battista Marino (poetica della meraviglia); Miguel de Cervantes (Don Chisciotte); l'Illuminismo, Montesquieu (separazione dei poteri), Rousseau (buon selvaggio e disuguaglianza), Carlo Goldoni (riforma del teatro e La Locandiera) e Giuseppe Parini (Le Odi e Il Giorno).",
+    moduli: [
+      {
+        titolo: "Modulo 0 · Niccolò Machiavelli",
+        capitoli: [
+          {
+            titolo: "Capitolo 1: PROFILO BIOGRAFICO E CONTESTO STORICO",
+            paragrafi: [
+              { livello: 2, codice: "1.1", voce: "La Formazione e gli Anni della Cancelleria (1469-1512)" },
+              { livello: 2, codice: "1.2", voce: "La Crisi, l'Esilio e la Maturità Scrittoria (1512-1527)" }
+            ]
+          },
+          {
+            titolo: "Capitolo 2: LA POLITICA COME SCIENZA AUTONOMA",
+            paragrafi: [
+              { livello: 2, codice: "2.1", voce: "Autonomia della Politica dalla Morale e dalla Religione" },
+              { livello: 2, codice: "2.2", voce: "Il Metodo della \"Realtà Effettuale\"" },
+              { livello: 2, codice: "2.3", voce: "La differenza tra Virtù e Fortuna" }
+            ]
+          },
+          {
+            titolo: "Capitolo 3: L'EPISTOLARIO E LA LETTERA A F. VETTORI",
+            paragrafi: [
+              { livello: 2, codice: "3.1", voce: "Inquadramento dell'Epistolario" },
+              { livello: 2, codice: "3.2", voce: "La Lettera del 10 Dicembre 1513 a Francesco Vettori" },
+              { livello: 2, codice: "3.3", voce: "La Struttura Bipartita della Giornata" }
+            ]
+          },
+          {
+            titolo: "Capitolo 4: IL PRINCIPE",
+            paragrafi: [
+              { livello: 2, codice: "4.1", voce: "Genere, Stile e Struttura Operativa" },
+              { livello: 2, codice: "4.2", voce: "Capitolo XXV (La Gestione della Fortuna)" }
+            ]
+          },
+          {
+            titolo: "Capitolo 5: IL CONFRONTO CON DANTE",
+            paragrafi: [
+              { livello: 2, codice: "5.1", voce: "Le due mentalità opposte" }
+            ]
+          },
+          {
+            titolo: "Capitolo 6: L'ANALISI DI GABRIELE PEDULLÀ",
+            paragrafi: [
+              { livello: 2, codice: "6.1", voce: "Il Ruolo della \"Prudenza Politica\" e la Lettura delle Crisi" },
+              { livello: 2, codice: "6.2", voce: "Riforme di Sistema contro i \"Palliativi\" Provvisori" },
+              { livello: 2, codice: "6.3", voce: "Decadenza Morale, Coesione Sociale e la Virtù della Lotta" }
+            ]
+          }
+        ]
+      },
+      {
+        titolo: "Modulo 1 · Il Barocco",
+        capitoli: [
+          {
+            titolo: "Capitolo 7: IL BAROCCO",
+            paragrafi: [
+              { livello: 2, codice: "7.1", voce: "Origine del Termine e Significato" },
+              { livello: 2, codice: "7.2", voce: "Il Contesto Storico, la Chiesa e la Controriforma" },
+              { livello: 2, codice: "7.3", voce: "La Rivoluzione Scientifica e la Perdita delle Certezze" },
+              { livello: 2, codice: "7.4", voce: "La Nuova Visione della Realtà e i Temi Letterari" },
+              { livello: 2, codice: "7.5", voce: "Gli Intellettuali, le Accademie e il Gusto dell'Inedito" }
+            ]
+          },
+          {
+            titolo: "Capitolo 8: GALILEO GALILEI",
+            paragrafi: [
+              { livello: 2, codice: "8.1", voce: "Galileo Galilei e la Prosa Scientifica" },
+              { livello: 2, codice: "8.2", voce: "Il Metodo Scientifico e l'Autonomia della Scienza" },
+              { livello: 2, codice: "8.3", voce: "L'opera \"Il Saggiatore\"" },
+              { livello: 2, codice: "8.4", voce: "L'opera \"Vita di Galileo\" di Bertolt Brecht" }
+            ]
+          },
+          {
+            titolo: "Capitolo 9: GIOVAN BATTISTA MARINO",
+            paragrafi: [
+              { livello: 2, codice: "9.1", voce: "Una vita movimentata e anticonformista" },
+              { livello: 2, codice: "9.2", voce: "La poetica: la regola della \"Meraviglia\" e il \"Rampino\"" },
+              { livello: 2, codice: "9.3", voce: "Lo stile alla prova: l'analisi del sonetto \"Onde dorate\"" }
+            ]
+          },
+          {
+            titolo: "Capitolo 10: MIGUEL DE CERVANTES",
+            paragrafi: [
+              { livello: 2, codice: "10.1", voce: "Il Seicento e il ritorno del romanzo" },
+              { livello: 2, codice: "10.2", voce: "Don Chisciotte: un eroe tra ironia e malinconia" },
+              { livello: 2, codice: "10.3", voce: "Realtà o finzione? La grande domanda del Barocco" },
+              { livello: 2, codice: "10.4", voce: "La battaglia contro i mulini a vento" },
+              { livello: 2, codice: "10.5", voce: "L'eredità di Cervantes: da Manzoni a Pirandello" }
+            ]
+          }
+        ]
+      },
+      {
+        titolo: "Modulo 2 · Illuminismo",
+        capitoli: [
+          {
+            titolo: "Capitolo 11: ILLUMINISMO",
+            paragrafi: [
+              { livello: 2, codice: "11.1", voce: "L'uscita dallo stato di minorità e il \"lume della ragione\"" },
+              { livello: 2, codice: "11.2", voce: "Ottimismo, Laicizzazione e Diritti dell'Uomo" },
+              { livello: 2, codice: "11.3", voce: "Chi erano gli Illuministi: i Philosophes e le Riforme dall'Alto" },
+              { livello: 2, codice: "11.4", voce: "Letteratura e Diritto: due strade a confronto" }
+            ]
+          },
+          {
+            titolo: "Capitolo 12: MONTESQUIEU",
+            paragrafi: [
+              { livello: 2, codice: "12.1", voce: "Un intellettuale moderato" },
+              { livello: 2, codice: "12.2", voce: "Le tre forme di governo e i loro principi" },
+              { livello: 2, codice: "12.3", voce: "La separazione dei poteri" },
+              { livello: 2, codice: "12.4", voce: "L'eredità di Montesquieu: lo Stato di diritto e le Costituzioni moderne" }
+            ]
+          },
+          {
+            titolo: "Capitolo 13: JEAN-JACQUES ROUSSEAU",
+            paragrafi: [
+              { livello: 2, codice: "13.1", voce: "Origine dell'ineguaglianza e proprietà privata" },
+              { livello: 2, codice: "13.2", voce: "Il Mito del \"Buon Selvaggio\" e la \"Giovinezza del Mondo\"" },
+              { livello: 2, codice: "13.3", voce: "Le Influenze Esercitate da Rousseau" },
+              { livello: 2, codice: "13.4", voce: "I Classici Parlano al Presente: Pregiudizi e Antropologia" }
+            ]
+          },
+          {
+            titolo: "Capitolo 14: CARLO GOLDONI",
+            paragrafi: [
+              { livello: 2, codice: "14.1", voce: "Carlo Goldoni: la vita come osservazione del mondo" },
+              { livello: 2, codice: "14.2", voce: "La Riforma Goldoniana del Teatro" },
+              { livello: 2, codice: "14.3", voce: "Il capolavoro: \"La Locandiera\"" }
+            ]
+          },
+          {
+            titolo: "Capitolo 15: GIUSEPPE PARINI",
+            paragrafi: [
+              { livello: 2, codice: "15.1", voce: "L'Illuminismo moderato e la fisiocrazia" },
+              { livello: 2, codice: "15.2", voce: "Le Odi" },
+              { livello: 2, codice: "15.3", voce: "Il capolavoro: Il Giorno" },
+              { livello: 2, codice: "15.4", voce: "Il confronto nel Novecento: Alberto Arbasino" }
+            ]
+          }
+        ]
+      }
+    ],
+    url: "https://docs.google.com/document/d/10nRFUeNxNayB02NUl2YpHOHziblpdfrXYTH5yC_VUQQ/edit?tab=t.4ox90arjbhpd#heading=h.bvev78lgnsfm"
+  },
+    {
+    id: "storia",
+    codice: "2.2",
+    materia: "Storia",
+    titolo: "§ Dispensa Parziale Trimestre Storia",
+    area: "Area umanistica",
+    accentBg: "#F5EBDC",
+    accentInk: "#7A5828",
+    dot: "#B88B4A",
+    condiviso: true,
+    sintesi: "In questa dispensa del trimestre (ITE G. Salvemini) vengono affrontati i seguenti argomenti: il Seicento (Guerra dei Trent'anni, Pace di Westfalia, modelli di governo, società di Antico Regime, crisi demografica, mercantilismo e commercio triangolare, Rivoluzione Scientifica con Galileo, Hobbes e Locke); il Settecento (Guerre di Successione spagnola, polacca e austriaca, Guerra dei Sette Anni, scomparsa della Polonia); l'Illuminismo (lume della ragione, Enciclopedia, Illuminismo italiano, liberismo e dispotismo illuminato); la Rivoluzione Americana (cause, indipendenza e Costituzione federale) e la Rivoluzione Francese (Stati Generali, presa della Bastiglia, Costituzione del 1791, club politici, Terrore, Robespierre e Direttorio).",
+    moduli: [
+      {
+        titolo: "Il Seicento · Cap. 1",
+        capitoli: [
+          {
+            titolo: "Capitolo 1: IL QUADRO POLITICO",
+            paragrafi: [
+              { livello: 2, codice: "1.1", voce: "La Guerra dei Trent'anni e la Pace di Westfalia" },
+              { livello: 2, codice: "1.2", voce: "Modelli di Governo" },
+              { livello: 2, codice: "1.3", voce: "La Riorganizzazione delle Potenze Europee" },
+              { livello: 3, codice: "1.3.1", voce: "La Spagna" },
+              { livello: 3, codice: "1.3.2", voce: "L'Italia" },
+              { livello: 3, codice: "1.3.3", voce: "Il nord-ovest europeo" },
+              { livello: 3, codice: "1.3.4", voce: "La Russia" },
+              { livello: 3, codice: "1.3.5", voce: "La Prussia" },
+              { livello: 2, codice: "1.4", voce: "Struttura Sociale dell'Antico Regime" },
+              { livello: 3, codice: "1.4.1", voce: "Il Clero (Primo Stato)" },
+              { livello: 3, codice: "1.4.2", voce: "La nobiltà (Secondo Stato)" },
+              { livello: 3, codice: "1.4.3", voce: "Il Terzo Stato (terzo ordine)" }
+            ]
+          },
+          {
+            titolo: "Capitolo 2: ECONOMIA, DEMOGRAFIA E SOCIETÀ",
+            paragrafi: [
+              { livello: 2, codice: "2.1", voce: "La Crisi Demografica e la Nuova Geografia del Commercio" },
+              { livello: 2, codice: "2.2", voce: "Mercantilismo e il Commercio Triangolare" }
+            ]
+          },
+          {
+            titolo: "Capitolo 3: RIVOLUZIONE SCIENTIFICA E GALILEO GALILEI",
+            paragrafi: [
+              { livello: 2, codice: "3.1", voce: "La Nuova Visione dell'Universo" },
+              { livello: 2, codice: "3.2", voce: "Galileo Galilei e la Fondazione del Metodo Scientifico" },
+              { livello: 2, codice: "3.3", voce: "Gli avanzamenti nelle scienze mediche" }
+            ]
+          },
+          {
+            titolo: "Capitolo 4: EVOLUZIONE DELLA FILOSOFIA POLITICA",
+            paragrafi: [
+              { livello: 2, codice: "4.1", voce: "Thomas Hobbes e l'Assolutismo del Leviatano (1651)" },
+              { livello: 2, codice: "4.2", voce: "John Locke e le Basi del Liberalismo" }
+            ]
+          }
+        ]
+      },
+      {
+        titolo: "Il Settecento · Cap. 1",
+        capitoli: [
+          {
+            titolo: "Capitolo 5: GUERRE DI SUCCESSIONE",
+            paragrafi: [
+              { livello: 2, codice: "5.1", voce: "Quadro politico del settecento" },
+              { livello: 2, codice: "5.2", voce: "La Guerra di Successione Spagnola" },
+              { livello: 2, codice: "5.3", voce: "La Guerra di Successione Polacca" },
+              { livello: 2, codice: "5.4", voce: "La Guerra di Successione Austriaca" },
+              { livello: 2, codice: "5.5", voce: "La Seconda Guerra del Nord" },
+              { livello: 2, codice: "5.6", voce: "La Guerra dei Sette Anni" },
+              { livello: 2, codice: "5.7", voce: "La scomparsa della Polonia e l'assetto italiano" }
+            ]
+          }
+        ]
+      },
+      {
+        titolo: "Illuminismo · Modulo 1",
+        capitoli: [
+          {
+            titolo: "Capitolo 7: L'ILLUMINISMO",
+            paragrafi: [
+              { livello: 2, codice: "7.1", voce: "Origine del movimento e il \"Lume della Ragione\"" },
+              { livello: 2, codice: "7.2", voce: "L'ottimismo illuminista, la bontà naturale e la felicità" },
+              { livello: 2, codice: "7.3", voce: "Laicizzazione della cultura e la Religione Naturale" },
+              { livello: 2, codice: "7.4", voce: "Uguaglianza, Cosmopolitismo e rottura con l'Ancien Régime" },
+              { livello: 2, codice: "7.5", voce: "I Protagonisti dell'Illuminismo e le Nuove Dottrine Politiche" },
+              { livello: 2, codice: "7.6", voce: "I Canali di Diffusione e l'Enciclopedia (1751-1772)" },
+              { livello: 2, codice: "7.7", voce: "L'Illuminismo in Italia: Milano e Napoli" },
+              { livello: 2, codice: "7.8", voce: "Le Nuove Teorie Economiche: il Liberismo" },
+              { livello: 2, codice: "7.9", voce: "Il Dispotismo Illuminato e le Riforme del Settecento" }
+            ]
+          }
+        ]
+      },
+      {
+        titolo: "Rivoluzione Americana e Francese · Modulo 4",
+        capitoli: [
+          {
+            titolo: "Capitolo 8: RIVOLUZIONE AMERICANA",
+            paragrafi: [
+              { livello: 2, codice: "8.1", voce: "Le origini: i primi coloni e la società americana" },
+              { livello: 2, codice: "8.2", voce: "Le differenze tra le colonie del Nord e del Sud" },
+              { livello: 2, codice: "8.3", voce: "Le cause e lo scoppio della Guerra d'Indipendenza" },
+              { livello: 2, codice: "8.4", voce: "Gli ideali illuministi e il primo esempio di decolonizzazione" },
+              { livello: 2, codice: "8.5", voce: "L'organizzazione del nuovo Stato: Federazione e divisione dei poteri" }
+            ]
+          },
+          {
+            titolo: "Capitolo 9: RIVOLUZIONE FRANCESE",
+            paragrafi: [
+              { livello: 2, codice: "9.1", voce: "Che cos'è una rivoluzione e qual è il contesto storico" },
+              { livello: 2, codice: "9.2", voce: "La crisi economica, sociale e l'abbrutimento popolare" },
+              { livello: 2, codice: "9.3", voce: "I tentativi di riforma falliti e la convocazione degli Stati Generali" },
+              { livello: 2, codice: "9.4", voce: "Lo scontro sul voto, l'Assemblea Nazionale e il Giuramento della Pallacorda" },
+              { livello: 2, codice: "9.5", voce: "La presa della Bastiglia, la \"Grande Paura\" e i sanculotti" },
+              { livello: 2, codice: "9.6", voce: "La fase monarchico-costituzionale e la Costituzione del 1791" },
+              { livello: 2, codice: "9.7", voce: "La Costituzione civile del clero" },
+              { livello: 2, codice: "9.8", voce: "I club politici: la nascita della destra, del centro e della sinistra" },
+              { livello: 2, codice: "9.9", voce: "La guerra, la Prima Repubblica e il periodo del Terrore" },
+              { livello: 2, codice: "9.10", voce: "I tre protagonisti: Robespierre, Danton e Marat" },
+              { livello: 2, codice: "9.11", voce: "La fine del Terrore: il 9 Termidoro e il Direttorio" }
+            ]
+          }
+        ]
+      }
+    ],
+    url: "https://docs.google.com/document/d/18CmP3zS5urDbwisL8d9hpRN3QzPAnbaT_K6VGEdMbz4/edit?tab=t.yz8gv6c30fjg#heading=h.bvev78lgnsfm"
+  },
+    {
+    id: "matematica",
+    codice: "2.3",
+    materia: "Matematica",
+    titolo: "§ Dispensa Parziale Trimestre Matematica",
+    area: "Area scientifica",
+    accentBg: "#E1EFE8",
+    accentInk: "#2F664D",
+    dot: "#4D8B6F",
+    condiviso: true,
+    sintesi: "In questa dispensa del trimestre (ITE G. Salvemini) vengono affrontati i seguenti argomenti: il ripasso iniziale (equazioni binomie di grado pari, scomposizioni, disequazioni fratte e sistemi, parabola sul piano cartesiano e dominio di una funzione algebrica); gli esponenziali (funzione esponenziale, proprietà delle potenze, esponenti irrazionali, grafico di y = a^x, equazioni e disequazioni esponenziali elementari); i logaritmi (definizione, prime equazioni logaritmiche con incognita all'argomento, al logaritmo o alla base, grafico e dominio della funzione logaritmica).",
+    moduli: [
+      {
+        titolo: "Modulo 0 · Ripasso e Consolidamento",
+        capitoli: [
+          {
+            titolo: "Capitolo 0: RIPASSO E CONSOLIDAMENTO",
+            paragrafi: [
+              { livello: 2, codice: "0.1", voce: "Equazioni binomie di grado pari e scomposizioni" },
+              { livello: 2, codice: "0.2", voce: "Disequazioni, fratte e sistemi" },
+              { livello: 2, codice: "0.3", voce: "La parabola sul piano cartesiano" },
+              { livello: 2, codice: "0.4", voce: "Il dominio di una funzione algebrica" }
+            ]
+          }
+        ]
+      },
+      {
+        titolo: "Modulo 1 · Gli Esponenziali",
+        capitoli: [
+          {
+            titolo: "Capitolo 1: GLI ESPONENZIALI",
+            paragrafi: [
+              { livello: 2, codice: "1.2", voce: "La funzione esponenziale e i tipi di esponente" },
+              { livello: 2, codice: "1.3", voce: "Ripasso: Le Proprietà delle Potenze" },
+              { livello: 2, codice: "1.4", voce: "Esponenti Irrazionali" },
+              { livello: 2, codice: "1.5", voce: "Come si comporta il grafico di y = a^x?" },
+              { livello: 2, codice: "1.6", voce: "Equazioni e disequazioni esponenziali elementari" }
+            ]
+          }
+        ]
+      },
+      {
+        titolo: "Modulo 2 · I Logaritmi",
+        capitoli: [
+          {
+            titolo: "Capitolo 2: I LOGARITMI",
+            paragrafi: [
+              { livello: 2, codice: "2.2", voce: "Significato e definizione di logaritmo" },
+              { livello: 2, codice: "2.3", voce: "Come si risolvono le prime equazioni logaritmiche?" },
+              { livello: 3, codice: "2.3.1", voce: "Quando l'incognita è l'argomento (b)" },
+              { livello: 3, codice: "2.3.2", voce: "Quando l'incognita è il logaritmo (x)" },
+              { livello: 3, codice: "2.3.3", voce: "Quando l'incognita è la base (a)" },
+              { livello: 2, codice: "2.4", voce: "Grafico e analisi della funzione logaritmica" },
+              { livello: 2, codice: "2.5", voce: "Il dominio di una funzione logaritmica" }
+            ]
+          }
+        ]
+      }
+    ],
+    url: "https://docs.google.com/document/d/1u3oM-1iAs6zAhCOIx9LSgMaYb33__PqOIGHsmBgLLSE/edit?tab=t.mov764wsxami#heading=h.bvev78lgnsfm"
+  },
+    {
+    id: "inglese",
+    codice: "2.4",
+    materia: "Inglese",
+    titolo: "§ Dispensa Parziale Trimestre Inglese",
+    area: "Lingua straniera",
+    accentBg: "#F5E2E0",
+    accentInk: "#843D38",
+    dot: "#B86B65",
+    condiviso: true,
+    sintesi: "In questa dispensa del trimestre (ITE G. Salvemini) vengono affrontati i seguenti argomenti: i verbi modali al presente e al passato (possibilità, abilità, permesso, obbligo, divieto, necessità, consigli e rimpianti) con tabella riassuntiva e Financial Vocabulary; i Conditionals (Zero, First, Second e Third Conditional), le alternative a 'if', le strutture 'I wish / If only' e gli Useful Linkers; il Health Vocabulary e la lettura 'Health and Medicine in a Dystopian Future'.",
+    moduli: [
+      {
+        titolo: "Unit 1 · Modal Verbs",
+        capitoli: [
+          {
+            titolo: "CHAPTER 1: GENERAL RULES",
+            paragrafi: [
+              { livello: 2, codice: "1", voce: "Definition & Core Function" }
+            ]
+          },
+          {
+            titolo: "CHAPTER 2: MODAL VERBS IN PRESENT",
+            paragrafi: [
+              { livello: 2, codice: "2.1", voce: "Expressing possibility, ability & permission" },
+              { livello: 2, codice: "2.2", voce: "Obligation, prohibition, necessity & advice" }
+            ]
+          },
+          {
+            titolo: "CHAPTER 3: MODAL VERBS IN THE PAST",
+            paragrafi: [
+              { livello: 2, codice: "3.1", voce: "Ability" },
+              { livello: 2, codice: "3.2", voce: "Obligation & Prohibition" },
+              { livello: 2, codice: "3.3", voce: "Lack of Obligation & Necessity" },
+              { livello: 2, codice: "3.4", voce: "Advice & Regrets" }
+            ]
+          },
+          {
+            titolo: "CHAPTER 4: SUMMARY TABLE & VOCABULARY",
+            paragrafi: [
+              { livello: 2, codice: "4.1", voce: "Summary Table" },
+              { livello: 2, codice: "4.2", voce: "Financial Vocabulary (Italian Translation)" }
+            ]
+          }
+        ]
+      },
+      {
+        titolo: "Unit 6 · Get fit, stay fit",
+        capitoli: [
+          {
+            titolo: "Chapter 1: THE CONDITIONALS",
+            paragrafi: [
+              { livello: 2, codice: "1.1", voce: "What's a conditional sentence?" },
+              { livello: 2, codice: "1.2", voce: "Types of Conditionals (Zero, First, Second, Third)" },
+              { livello: 2, codice: "1.3", voce: "Alternatives to \"IF\" (Conjunctions)" },
+              { livello: 2, codice: "1.4", voce: "Expressing Wishes & Regrets: I wish / If only" },
+              { livello: 2, codice: "1.5", voce: "Useful Linkers (Discourse Markers)" }
+            ]
+          },
+          {
+            titolo: "Chapter 2: VOCABULARY & READING",
+            paragrafi: [
+              { livello: 2, codice: "2.1", voce: "Health Vocabulary (Italian Translation)" },
+              { livello: 2, codice: "2.2", voce: "Health and Medicine in a Dystopian Future" }
+            ]
+          }
+        ]
+      }
+    ],
+    url: "https://docs.google.com/document/d/18GfET22lenXnAqbh-ifSHDrGZD8mCBxfeCHlbEUrl5Y/edit?tab=t.uulxpaoms5oz#heading=h.bvev78lgnsfm"
+  },
+    {
+    id: "scienze-motorie",
+    codice: "2.5",
+    materia: "Scienze Motorie",
+    titolo: "§ Dispensa Parziale Trimestre Scienze Motorie",
+    area: "Altre materie",
+    accentBg: "#EAE3F4",
+    accentInk: "#523F73",
+    dot: "#7E6CA3",
+    condiviso: true,
+    sintesi: "In questa dispensa del trimestre (ITE G. Salvemini) vengono affrontati i seguenti argomenti: i sistemi energetici (funzionamento e risintesi dell'ATP, i tre metabolismi energetici, deficit e debito di ossigeno); la resistenza (sintomi della fatica, tipologie e metodi di allenamento); la forza muscolare (i tre aspetti della forza, fisiologia della contrazione, reclutamento delle fibre e parametri di allenamento); esempi pratici di schede e circuiti (circuito a corpo libero Full Body e circuito Forza-Resistenza in palestra).",
+    moduli: [
+      {
+        titolo: "Modulo 1 · Energia Muscolare",
+        capitoli: [
+          {
+            titolo: "Capitolo 1: I SISTEMI ENERGETICI",
+            paragrafi: [
+              { livello: 2, codice: "1.1", voce: "Come funziona l'ATP e la sua risintesi" },
+              { livello: 2, codice: "1.2", voce: "I tre metabolismi energetici" },
+              { livello: 2, codice: "1.3", voce: "Il deficit e il debito di ossigeno" }
+            ]
+          },
+          {
+            titolo: "Capitolo 2: LA RESISTENZA",
+            paragrafi: [
+              { livello: 2, codice: "2.1", voce: "Manifestazioni e sintomi della fatica" },
+              { livello: 2, codice: "2.2", voce: "Le diverse tipologie di resistenza" },
+              { livello: 2, codice: "2.3", voce: "I metodi di allenamento della resistenza" }
+            ]
+          },
+          {
+            titolo: "Capitolo 3: LA FORZA",
+            paragrafi: [
+              { livello: 2, codice: "3.1", voce: "I tre aspetti della forza muscolare" },
+              { livello: 2, codice: "3.2", voce: "Fisiologia della contrazione e reclutamento delle fibre" },
+              { livello: 2, codice: "3.3", voce: "Parametri per l'allenamento della forza" }
+            ]
+          },
+          {
+            titolo: "Capitolo 4: SCHEDE E CIRCUITI",
+            paragrafi: [
+              { livello: 2, codice: "4.1", voce: "Circuito a Corpo Libero (Full Body)" },
+              { livello: 2, codice: "4.2", voce: "Circuito Forza-Resistenza in Palestra" }
+            ]
+          }
+        ]
+      }
+    ],
+    url: "https://docs.google.com/document/d/1f90oyNjVRw7clvasyxYkMPGBsPbr65ee0ZLSeqwl4e0/edit?tab=t.ycm6kslo2dyj#heading=h.bvev78lgnsfm"
+  }
+];
+
+</script>
+  <script>
+(function () {
+  const appShell = document.querySelector(".app-shell");
+  const treeNav = document.getElementById("treeNav");
+  const sidebarSearch = document.getElementById("sidebarSearch");
+  const contentArea = document.getElementById("contentArea");
+  const breadcrumb = document.getElementById("breadcrumb");
+  const collapseBtn = document.getElementById("collapseBtn");
+  const expandBtn = document.getElementById("expandBtn");
+  const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+  const sidebarBackdrop = document.getElementById("sidebarBackdrop");
+  const brandHome = document.getElementById("brandHome");
+
+  let currentId = null; // null = Panoramica
+
+  const areaOrder = [...new Set(QUADERNI.map((q) => q.area))];
+
+  function closeMobileSidebar() {
+    appShell.classList.remove("mobile-open");
+    sidebarBackdrop.classList.add("hidden");
+  }
+
+  collapseBtn.addEventListener("click", () => {
+    if (window.innerWidth <= 860) {
+      closeMobileSidebar();
+    } else {
+      appShell.classList.add("sidebar-collapsed");
+    }
+  });
+
+  expandBtn.addEventListener("click", () => {
+    appShell.classList.remove("sidebar-collapsed");
+  });
+
+  mobileMenuBtn.addEventListener("click", () => {
+    appShell.classList.add("mobile-open");
+    sidebarBackdrop.classList.remove("hidden");
+  });
+
+  sidebarBackdrop.addEventListener("click", closeMobileSidebar);
+
+  brandHome.addEventListener("click", (e) => {
+    e.preventDefault();
+    selectView(null);
+  });
+
+  function renderSidebar() {
+    const query = sidebarSearch.value.trim().toLowerCase();
+    treeNav.innerHTML = "";
+
+    const overviewBtn = document.createElement("button");
+    overviewBtn.type = "button";
+    overviewBtn.className = "tree-overview-btn" + (currentId === null ? " active" : "");
+    overviewBtn.innerHTML = `<span>⌂</span><span>Indice del Portale</span>`;
+    overviewBtn.addEventListener("click", () => selectView(null));
+    treeNav.appendChild(overviewBtn);
+
+    areaOrder.forEach((area) => {
+      const items = QUADERNI.filter((q) => {
+        if (q.area !== area) return false;
+        if (!query) return true;
+        return (
+          q.materia.toLowerCase().includes(query) ||
+          q.titolo.toLowerCase().includes(query) ||
+          q.area.toLowerCase().includes(query)
+        );
+      });
+
+      if (items.length === 0) return;
+
+      const group = document.createElement("div");
+      group.className = "tree-group";
+
+      const label = document.createElement("div");
+      label.className = "tree-group-label";
+      label.innerHTML = `<span>${area}</span><span>${items.length}</span>`;
+      group.appendChild(label);
+
+      items.forEach((item) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "tree-item" + (currentId === item.id ? " active" : "");
+        btn.innerHTML = `
+          <span class="tree-dot" style="background:${item.dot};"></span>
+          <span class="tree-item-title">${item.codice} · ${item.materia}</span>
+        `;
+        btn.addEventListener("click", () => selectView(item.id));
+        group.appendChild(btn);
+      });
+
+      treeNav.appendChild(group);
+    });
+  }
+
+  function renderOverview() {
+    breadcrumb.innerHTML = `<span>4Q SIA</span> <span>·</span> <strong>Indice delle Dispense</strong>`;
+
+    const legendHtml = LEGENDA_COLORI.map(
+      (l) => `
+      <span class="legend-item">
+        <span class="legend-dot" style="background:${l.colore};"></span>
+        <span>${l.etichetta}</span>
+      </span>
+    `
+    ).join("");
+
+    const buildRows = (items) =>
+      items
+        .map(
+          (q) => `
+      <tr>
+        <td><strong>${q.codice}</strong></td>
+        <td>
+          <button type="button" class="table-title-btn" data-open="${q.id}">${q.titolo}</button>
+        </td>
+        <td>
+          <span class="badge-pastel" style="background:${q.accentBg};color:${q.accentInk};">${q.materia}</span>
+        </td>
+        <td>${q.condiviso ? "Condiviso" : "Personale"}</td>
+        <td>
+          <a class="btn-link" href="${q.url}" target="_blank" rel="noopener noreferrer">Google Docs ↗</a>
+        </td>
+      </tr>
+    `
+        )
+        .join("");
+
+    const sectionsHtml = areaOrder
+      .map((area, idx) => {
+        const items = QUADERNI.filter((q) => q.area === area);
+        if (items.length === 0) return "";
+        return `
+      <h2 class="section-heading">${idx + 1}. ${area}</h2>
+      <div class="editorial-table-wrap">
+        <table class="editorial-table">
+          <thead>
+            <tr>
+              <th>N.</th>
+              <th>Documento</th>
+              <th>Materia</th>
+              <th>Accesso</th>
+              <th>Link</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${buildRows(items)}
+          </tbody>
+        </table>
+      </div>`;
+      })
+      .join("");
+
+    contentArea.innerHTML = `
+      <div class="eyebrow">CLASSE 4Q SIA · TRIMESTRE</div>
+      <h1 class="page-title">Archivio Quaderni e Dispense</h1>
+      <p class="lead">
+        Un indice ordinato e leggibile di tutte le dispense parziali del trimestre. Seleziona una materia dalla barra laterale o dalle tabelle qui sotto per leggere una breve introduzione della dispensa e aprirla su Google Docs.
+      </p>
+
+      <div class="dot-legend" aria-label="Legenda colori delle materie">
+        ${legendHtml}
+      </div>
+
+      ${sectionsHtml}
+    `;
+
+    contentArea.querySelectorAll("[data-open]").forEach((el) => {
+      el.addEventListener("click", () => selectView(el.getAttribute("data-open")));
+    });
+  }
+
+  function renderModuliHtml(moduli) {
+    return (moduli || [])
+      .map((mod) => {
+        const capitoliHtml = (mod.capitoli || [])
+          .map((cap) => {
+            const parHtml = (cap.paragrafi || [])
+              .map(
+                (p) => `
+                <li class="hierarchy-item level-${p.livello || 2}">
+                  <span class="hierarchy-code">${p.codice}</span>
+                  <span>${p.voce}</span>
+                </li>
+              `
+              )
+              .join("");
+
+            return `
+              <div class="chapter-group">
+                <h4 class="chapter-title">${cap.titolo}</h4>
+                <ul class="hierarchy-list">
+                  ${parHtml}
+                </ul>
+              </div>
+            `;
+          })
+          .join("");
+
+        return `
+          <div class="module-block">
+            <h3 class="module-title">${mod.titolo}</h3>
+            ${capitoliHtml}
+          </div>
+        `;
+      })
+      .join("");
+  }
+
+  function renderDocView(item) {
+    const idx = QUADERNI.findIndex((q) => q.id === item.id);
+    const prev = idx > 0 ? QUADERNI[idx - 1] : null;
+    const next = idx < QUADERNI.length - 1 ? QUADERNI[idx + 1] : null;
+
+    breadcrumb.innerHTML = `<span>${item.area}</span> <span>·</span> <strong>${item.materia}</strong>`;
+
+    contentArea.innerHTML = `
+      <div class="eyebrow">${item.codice} · ${item.area}</div>
+      <h1 class="page-title">${item.materia}</h1>
+      <p class="lead">${item.titolo}</p>
+
+      <div class="doc-actions">
+        <a class="btn-primary" href="${item.url}" target="_blank" rel="noopener noreferrer">
+          Apri dispensa su Google Docs
+          <span aria-hidden="true">↗</span>
+        </a>
+        <span class="badge-pastel" style="background:${item.accentBg};color:${item.accentInk};">
+          ${item.condiviso ? "Documento condiviso" : "Documento personale"}
+        </span>
+      </div>
+
+      <div class="meta-strip">
+        <div class="meta-item">
+          <span>Codice modulo</span>
+          <strong>${item.codice}</strong>
+        </div>
+        <div class="meta-item">
+          <span>Area disciplinare</span>
+          <strong>${item.area}</strong>
+        </div>
+        <div class="meta-item">
+          <span>Periodo</span>
+          <strong>Trimestre</strong>
+        </div>
+        <div class="meta-item">
+          <span>Formato</span>
+          <strong>Google Docs</strong>
+        </div>
+      </div>
+
+      <h2 class="section-heading">Introduzione</h2>
+      <div class="prose">
+        <p>${item.sintesi}</p>
+      </div>
+
+      <nav class="doc-pager" aria-label="Navigazione tra dispense">
+        ${
+          prev
+            ? `<button type="button" class="pager-btn" data-open="${prev.id}">
+                <span>← Precedente</span>
+                <strong>${prev.codice} · ${prev.materia}</strong>
+              </button>`
+            : `<span></span>`
+        }
+        ${
+          next
+            ? `<button type="button" class="pager-btn next" data-open="${next.id}">
+                <span>Successiva →</span>
+                <strong>${next.codice} · ${next.materia}</strong>
+              </button>`
+            : `<span></span>`
+        }
+      </nav>
+    `;
+
+    contentArea.querySelectorAll("[data-open]").forEach((el) => {
+      el.addEventListener("click", () => selectView(el.getAttribute("data-open")));
+    });
+  }
+
+  function selectView(id) {
+    currentId = id;
+    if (id === null) {
+      history.replaceState(null, "", "#panoramica");
+      renderOverview();
+    } else {
+      const item = QUADERNI.find((q) => q.id === id);
+      if (item) {
+        history.replaceState(null, "", `#${item.id}`);
+        renderDocView(item);
+      } else {
+        renderOverview();
+      }
+    }
+    renderSidebar();
+    closeMobileSidebar();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  sidebarSearch.addEventListener("input", renderSidebar);
+
+  const initialHash = window.location.hash.replace("#", "");
+  const matched = QUADERNI.find((q) => q.id === initialHash);
+  selectView(matched ? matched.id : null);
+})();
+
+</script>
+</body>
+</html>
